@@ -1,0 +1,7 @@
+{
+  "name": "tripgenie",
+  "version": "1.0.0",
+  "description": "AI travel itinerary planner built with Llama 3.3 on the Groq API",
+  "type": "module",
+  "license": "MIT"
+}
