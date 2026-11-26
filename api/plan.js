@@ -64,9 +64,13 @@ Interests: ${interests.length ? interests.join(", ") : "a bit of everything"}`;
         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        // Model can be changed from Vercel settings (GROQ_MODEL) without editing code.
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
         temperature: 0.7,
-        max_tokens: 2200,
+        // gpt-oss is a reasoning model: keep thinking short so replies stay fast,
+        // and leave enough room for the full itinerary.
+        reasoning_effort: "low",
+        max_tokens: 4000,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: system },
